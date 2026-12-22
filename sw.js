@@ -1,6 +1,6 @@
-const CACHE = 'lingua-latina-shell-eda95ef69b6c';
+const CACHE = 'lingua-latina-shell-e020ccbb2558';
 const ROOT = new URL('./', self.location.href);
-const PRECACHE = ["./app-icon-512.png","./app-icon.png","./assets/CourseHome-Bkz0eEjk.js","./assets/CourseReader-CDSykQCd.js","./assets/Library-DbFi_xZA.js","./assets/QuizRunner-Bsdc3bCo.js","./assets/Review-DaaPbVV7.js","./assets/Settings-Ds0EdaSD.js","./assets/audio-B1L1_tBn.js","./assets/dbWorker-DithB7Uy.js","./assets/gentium-plus-latin-ext-400-normal-BID1L8QP.woff2","./assets/gentium-plus-latin-ext-700-normal-3Uomgn00.woff2","./assets/index-BV2VS3uR.css","./assets/index-D3biCYuw.js","./assets/noto-sans-kr-korean-400-normal-CmjJz_gz.woff2","./assets/noto-sans-kr-korean-600-normal-DaMZfL7Z.woff2","./assets/noto-serif-kr-korean-400-normal-Vo1gosft.woff2","./assets/noto-serif-kr-korean-600-normal-BzrM9Tn9.woff2","./assets/sqlite3-BVKGSWc-.wasm","./assets/sqlite3-opfs-async-proxy-D_xnb1D8.js","./assets/sqlite3-worker1-d88FnpHp.js","./index.html","./manifest.webmanifest"];
+const PRECACHE = ["./app-icon-512.png","./app-icon.png","./assets/CourseHome-D5lojLnB.js","./assets/CourseReader-ZU3epQnu.js","./assets/Library-DJwppMPo.js","./assets/QuizRunner-D26s8Ucc.js","./assets/Review-BApT93zs.js","./assets/Settings-DxiJYIXK.js","./assets/audio-BIVxLNEb.js","./assets/dbWorker-idLX42y1.js","./assets/gentium-plus-latin-ext-400-normal-BID1L8QP.woff2","./assets/gentium-plus-latin-ext-700-normal-3Uomgn00.woff2","./assets/index-BV2VS3uR.css","./assets/index-C0nZlIHf.js","./assets/noto-sans-kr-korean-400-normal-CmjJz_gz.woff2","./assets/noto-sans-kr-korean-600-normal-DaMZfL7Z.woff2","./assets/noto-serif-kr-korean-400-normal-Vo1gosft.woff2","./assets/noto-serif-kr-korean-600-normal-BzrM9Tn9.woff2","./assets/sqlite3-BVKGSWc-.wasm","./assets/sqlite3-opfs-async-proxy-D_xnb1D8.js","./assets/sqlite3-worker1-d88FnpHp.js","./index.html","./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE)
@@ -26,7 +26,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-    if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, response.clone()));
+    // 본문이 페이지로 넘어가기 전에 복제해야 한다. 나중에 복제하면 이미 읽혀 저장에 실패한다.
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE).then((cache) => cache.put(request, copy));
+    }
     return response;
   })));
 });
